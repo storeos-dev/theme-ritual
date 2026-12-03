@@ -69,7 +69,7 @@
     <div class="page-width mx-auto flex flex-col gap-2 px-5 py-5 text-sm text-ritual-muted sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {{ 'now' | date: '%Y' }}, {{ shop.name }}</p>
       {% if props.showPoweredBy %}
-        <p>{{ 'general.powered_by' | t }}</p>
+        <p><a class="hover:text-ritual-fg" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'general.powered_by' | t }}</a></p>
       {% endif %}
     </div>
   </div>
