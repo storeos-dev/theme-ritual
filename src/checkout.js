@@ -1,5 +1,7 @@
 /** Checkout helpers + Alpine form — mirrors React theme order-flow behaviour. */
 
+import { track, trackAddPaymentInfo } from "./track.js";
+
 const ALL_PROVIDERS = ["BKASH", "SSLCOMMERZ"];
 
 const SHIPPING_FIELDS = [
@@ -513,6 +515,7 @@ export function createCheckoutForm() {
       this.pending = true;
       try {
         await cart.sync();
+        trackAddPaymentInfo(cart);
         const res = await cart.api("/api/v1/orders", {
           method: "POST",
           body: JSON.stringify({
@@ -543,6 +546,8 @@ export function createCheckoutForm() {
           this.error = apiErrorMessage(payload, "Could not place the order.");
           return;
         }
+        // A guest order can create the shopper's account; StoreOS sent the server copy.
+        if (payload?.authToken) track("complete_registration", { clientOnly: true });
         const order = payload?.order || payload;
         const id = order?.invoiceUID || order?._id;
         const paymentUrl = payload?.payment?.url;
