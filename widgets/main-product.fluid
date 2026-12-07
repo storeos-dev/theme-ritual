@@ -86,13 +86,13 @@
       <h1 class="sf-heading">{{ product.title }}</h1>
 
       <div class="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-base">
-        <span class="font-medium text-ritual-fg" x-text="price"></span>
+        <span class="font-medium text-ritual-fg" x-text="price">{{ initial_price }}</span>
         <s
           class="text-ritual-muted"
           x-show="compare"
-          x-text="compare"
-          x-cloak
-        ></s>
+          x-text="compare"{% if initial_compare == '' %}
+          x-cloak{% endif %}
+        >{{ initial_compare }}</s>
       </div>
 
       {% unless product.has_only_default_variant %}
