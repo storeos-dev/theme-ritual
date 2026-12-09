@@ -133,6 +133,7 @@
         <span>{{ 'cart.subtotal' | t }}</span>
         <span class="font-semibold" x-text="$store.cart.formatMoney($store.cart.subTotalAmount)"></span>
       </div>
+      {% render 'cart-discounts' %}
       <p class="text-xs text-ritual-muted">{{ 'cart.shipping_note' | t }}</p>
       <a
         class="flex w-full items-center justify-center bg-ritual-primary px-5 py-3 text-sm font-medium text-ritual-bg"

@@ -225,8 +225,7 @@ export function createCheckoutForm() {
     paymentProvider: null,
     couponOpen: false,
     couponCode: "",
-    couponApplied: null,
-    couponError: null,
+    couponFailure: null,
     pending: false,
     error: null,
 
@@ -267,8 +266,25 @@ export function createCheckoutForm() {
       return getDeliveryCharge(this.selectedArea, this.charges, null);
     },
 
+    /** Store discounts (src/discounts.js): automatic offers plus the entered code. */
+    get discounts() {
+      return window.Alpine.store("discounts");
+    },
+
+    /** `{ code, amount }` while a code applies to this cart. */
+    get couponApplied() {
+      const discounts = this.discounts;
+      return discounts?.appliedCode
+        ? { code: discounts.appliedCode, amount: discounts.codeAmount }
+        : null;
+    },
+
+    get couponError() {
+      return this.couponFailure || this.discounts?.codeError || null;
+    },
+
     get discountAmount() {
-      return Number(this.couponApplied?.amount) || 0;
+      return this.discounts?.discountTotal || 0;
     },
 
     get totalAmount() {
@@ -327,6 +343,13 @@ export function createCheckoutForm() {
 
     async init() {
       const cart = window.Alpine.store("cart");
+      // Preview discounts for this cart, delivery area and code, as the order will.
+      const discounts = this.discounts;
+      if (discounts) {
+        discounts.checkout = true;
+        this.$watch("selectedArea", (area) => { discounts.area = area || ""; });
+        this.$watch("deliverySubArea", (subArea) => { discounts.subArea = subArea || ""; });
+      }
       try {
         const res = await cart.api("/api/v1/tenant");
         if (!res.ok) throw new Error("Could not load store checkout settings.");
@@ -339,6 +362,7 @@ export function createCheckoutForm() {
           this.orderFlow.payments.enabledOnlineProviders?.[0] ||
           null;
         this.deliveryArea = this.areas[0] || "";
+        if (discounts) discounts.area = this.selectedArea || "";
         for (const field of this.orderFlow.fields.customFields || []) {
           this.customValues[field.key] = field.defaultValue || "";
         }
@@ -357,50 +381,21 @@ export function createCheckoutForm() {
     },
 
     async applyCoupon() {
-      const cart = window.Alpine.store("cart");
+      this.couponFailure = null;
       const code = this.couponCode.trim();
-      this.couponError = null;
-      if (!code) {
-        this.couponApplied = null;
-        return;
-      }
-      try {
-        const res = await cart.api("/api/v1/orders/coupons/verify", {
-          method: "POST",
-          body: JSON.stringify({
-            code,
-            lineItems: cart.lineItems.map((item) => ({
-              productId: item.productId,
-              variantId: item.variantId || undefined,
-              quantity: item.quantity,
-            })),
-            deliveryArea: this.selectedArea || undefined,
-            deliverySubArea: this.deliverySubArea || undefined,
-          }),
-        });
-        const payload = await res.json().catch(() => ({}));
-        if (!res.ok || !payload?.valid) {
-          this.couponApplied = null;
-          this.couponError =
-            payload?.message || "Coupon could not be applied.";
-          return;
-        }
-        this.couponApplied = {
-          code: payload.couponCode || code,
-          amount: Number(payload.discountAmount) || 0,
-        };
-        this.couponCode = this.couponApplied.code;
-        this.couponError = null;
-      } catch {
-        this.couponApplied = null;
-        this.couponError = "Coupon could not be applied.";
+      if (!code || !this.discounts) return;
+      const result = await this.discounts.applyCode(code);
+      if (result.applied) {
+        this.couponCode = result.code;
+      } else {
+        this.couponFailure = result.message || "Coupon could not be applied.";
       }
     },
 
     clearCoupon() {
-      this.couponApplied = null;
+      this.discounts?.removeCode();
       this.couponCode = "";
-      this.couponError = null;
+      this.couponFailure = null;
       this.couponOpen = false;
     },
 
@@ -538,7 +533,7 @@ export function createCheckoutForm() {
             deliverySubArea: this.deliverySubArea || undefined,
             notes: this.notes.trim() || undefined,
             customFields: customFields.length ? customFields : undefined,
-            couponCode: this.couponApplied?.code || undefined,
+            couponCode: this.discounts?.appliedCode || undefined,
           }),
         });
         const payload = await res.json().catch(() => ({}));

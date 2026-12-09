@@ -1,0 +1,13 @@
+{%- comment -%}
+  Badge for the best automatic offer on a product ("Buy 1 Get 1", "20% off"),
+  from Marketing → Discounts. Filled in the browser by $store.discounts
+  (src/discounts.js). Usage: {% render 'offer-badge', product: product %}
+{%- endcomment -%}
+{%- assign offer_collection_ids = product.collections | map: 'id' | join: ',' -%}
+<span
+  class="sf-caption bg-ritual-primary px-2 py-1 uppercase tracking-wide text-ritual-bg{% if class != blank %} {{ class }}{% endif %}"
+  x-data="{ get label() { return $store.discounts.badge({{ product.id | json }}, {{ offer_collection_ids | json }}) } }"
+  x-show="label"
+  x-text="label"
+  x-cloak
+></span>
