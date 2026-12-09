@@ -230,7 +230,7 @@
                   @click="applyCoupon()"
                   :disabled="pending || !couponCode.trim()"
                 >{{ 'checkout.apply' | t }}</button>
-                <button type="button" class="text-ritual-muted underline underline-offset-2" @click="couponOpen = false; couponError = null">{{ 'general.close' | t }}</button>
+                <button type="button" class="text-ritual-muted underline underline-offset-2" @click="couponOpen = false; couponFailure = null">{{ 'general.close' | t }}</button>
               </div>
             </template>
           </div>
@@ -315,14 +315,22 @@
           <span>{{ 'checkout.delivery_charge' | t }}</span>
           <span x-text="$store.cart.formatMoney(deliveryCharge)"></span>
         </div>
-        <div class="flex items-center justify-between text-ritual-muted" x-show="discountAmount > 0" x-cloak>
-          <span>{{ 'checkout.discount' | t }}</span>
-          <span x-text="'-' + $store.cart.formatMoney(discountAmount)"></span>
-        </div>
+        {%- comment -%} Store discounts: each automatic offer and the code, as the order will apply them. {%- endcomment -%}
+        <template x-for="application in $store.discounts.applications" :key="application.discountId">
+          <div class="flex items-center justify-between gap-3 text-ritual-muted">
+            <span x-text="application.title || {{ 'checkout.discount' | t | json }}"></span>
+            <span class="shrink-0" x-text="'-' + $store.cart.formatMoney(application.amount)"></span>
+          </div>
+        </template>
         <div class="flex items-center justify-between border-t border-ritual-border pt-2 font-semibold">
           <span>{{ 'checkout.total' | t }}</span>
           <span x-text="$store.cart.formatMoney(totalAmount)"></span>
         </div>
+        <ul class="space-y-1 pt-1 text-xs text-ritual-muted" x-show="$store.discounts.hints.length > 0" x-cloak>
+          <template x-for="hint in $store.discounts.hints" :key="hint.discountId + hint.kind">
+            <li x-text="hint.message"></li>
+          </template>
+        </ul>
       </div>
     </aside>
   </div>

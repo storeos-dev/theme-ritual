@@ -1,6 +1,6 @@
 {
   "name": "@storeos-themes/ritual",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "css": "bunx @tailwindcss/cli -i ./styles/input.css -o ./assets/theme.css",

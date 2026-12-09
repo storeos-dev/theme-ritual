@@ -94,6 +94,7 @@
           x-cloak{% endif %}
         >{{ initial_compare }}</s>
       </div>
+      {% render 'product-offers', product: product %}
 
       {% unless product.has_only_default_variant %}
         <label class="mt-8 block">

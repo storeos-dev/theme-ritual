@@ -1,0 +1,34 @@
+{%- comment -%}
+  Cart discounts from Marketing → Discounts, for the cart drawer and cart page:
+  a free-delivery progress bar, savings already applied (buy X get Y, amount
+  off) and hints such as "Add 1 more item". $store.discounts
+  (src/discounts.js) previews them the same way the order is priced.
+  Usage: {% render 'cart-discounts' %}
+{%- endcomment -%}
+<div
+  class="space-y-2 text-sm"
+  x-data="{ get free() { return $store.discounts.freeShipping($store.cart.subTotalAmount) } }"
+  x-show="free || $store.discounts.cartApplications.length > 0 || $store.discounts.cartHints.length > 0"
+  x-cloak
+>
+  <template x-if="free">
+    <div class="space-y-1.5">
+      <p
+        class="text-xs"
+        x-text="free.remaining > 0 ? {{ 'cart.free_delivery_remaining' | t | json }}.replace('{amount}', $store.cart.formatMoney(free.remaining)) : {{ 'cart.free_delivery_unlocked' | t | json }}"
+      ></p>
+      <div class="h-1 w-full overflow-hidden bg-ritual-border">
+        <div class="h-full bg-ritual-primary transition-[width] duration-300" :style="'width: ' + free.percent + '%'"></div>
+      </div>
+    </div>
+  </template>
+  <template x-for="application in $store.discounts.cartApplications" :key="application.discountId">
+    <div class="flex items-center justify-between gap-3 text-ritual-fg">
+      <span x-text="application.title"></span>
+      <span class="shrink-0 font-medium" x-text="'−' + $store.cart.formatMoney(application.amount)"></span>
+    </div>
+  </template>
+  <template x-for="hint in $store.discounts.cartHints" :key="hint.discountId + hint.kind">
+    <p class="text-xs text-ritual-muted" x-text="hint.message"></p>
+  </template>
+</div>

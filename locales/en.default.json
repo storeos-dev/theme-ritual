@@ -34,7 +34,9 @@
     "remove": "Remove",
     "increase": "Increase quantity",
     "decrease": "Decrease quantity",
-    "free": "Free"
+    "free": "Free",
+    "free_delivery_remaining": "Spend {amount} more for free delivery",
+    "free_delivery_unlocked": "You've unlocked free delivery"
   },
   "checkout": {
     "title": "Checkout",

@@ -8,11 +8,14 @@
         loading="lazy"
       >
     {% endif %}
-    {% unless product.available %}
-      <span class="sf-caption absolute left-2 top-2 bg-ritual-bg px-2 py-1 uppercase tracking-wide">
-        {{ 'products.sold_out' | t }}
-      </span>
-    {% endunless %}
+    <span class="absolute left-2 top-2 flex flex-col items-start gap-1">
+      {% unless product.available %}
+        <span class="sf-caption bg-ritual-bg px-2 py-1 uppercase tracking-wide">
+          {{ 'products.sold_out' | t }}
+        </span>
+      {% endunless %}
+      {% render 'offer-badge', product: product %}
+    </span>
   </div>
   <div class="flex flex-col gap-1">
     <h3 class="sf-subhead text-[15px] font-medium leading-snug tracking-normal normal-case">

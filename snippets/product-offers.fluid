@@ -1,0 +1,19 @@
+{%- comment -%}
+  Automatic offers that include this product (amount off, buy X get Y), from
+  Marketing → Discounts, for the product page. Usage:
+  {% render 'product-offers', product: product %}
+{%- endcomment -%}
+{%- assign offer_collection_ids = product.collections | map: 'id' | join: ',' -%}
+<ul
+  class="mt-4 space-y-1.5"
+  x-data="{ get offers() { return $store.discounts.productOffers({{ product.id | json }}, {{ offer_collection_ids | json }}) } }"
+  x-show="offers.length > 0"
+  x-cloak
+>
+  <template x-for="offer in offers" :key="offer.id">
+    <li class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="sf-caption bg-ritual-primary px-2 py-1 uppercase tracking-wide text-ritual-bg" x-text="offer.badgeLabel"></span>
+      <span class="text-ritual-muted" x-text="offer.title"></span>
+    </li>
+  </template>
+</ul>
