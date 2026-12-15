@@ -1,5 +1,5 @@
 <footer>
-  <div class="page-width mx-auto grid gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
+  <div class="page-width mx-auto grid grid-cols-1 gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
     {% if props.columns.size > 0 %}
       {% for column in props.columns %}
         <div>
@@ -32,13 +32,13 @@
       {% if props.showNewsletter %}
         <h2 class="mb-4 text-sm font-medium tracking-wide">{{ props.newsletterHeading }}</h2>
         <form class="flex flex-col gap-3" action="#" method="post" @submit.prevent>
-          <label class="sr-only" for="ritual-newsletter-email">{{ 'general.email' | t }}</label>
+          <label class="sr-only" for="ritual-newsletter-email">{{ 'Email' | t }}</label>
           <input
             id="ritual-newsletter-email"
             class="w-full border border-ritual-border bg-transparent px-3 py-2.5 text-sm outline-none placeholder:text-ritual-muted focus:border-ritual-fg"
             type="email"
             name="email"
-            placeholder="{{ 'general.email' | t }}"
+            placeholder="{{ 'Email' | t }}"
             required
             autocomplete="email"
           >
@@ -46,7 +46,7 @@
             class="border border-ritual-fg bg-ritual-fg px-4 py-2.5 text-sm font-medium tracking-wide text-ritual-bg"
             type="submit"
           >
-            {{ 'general.subscribe' | t }}
+            {{ 'Subscribe' | t }}
           </button>
         </form>
       {% endif %}
@@ -69,7 +69,7 @@
     <div class="page-width mx-auto flex flex-col gap-2 px-5 py-5 text-sm text-ritual-muted sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {{ 'now' | date: '%Y' }}, {{ shop.name }}</p>
       {% if props.showPoweredBy %}
-        <p><a class="hover:text-ritual-fg" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'general.powered_by' | t }}</a></p>
+        <p><a class="hover:text-ritual-fg" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'Powered by StoreOS' | t }}</a></p>
       {% endif %}
     </div>
   </div>

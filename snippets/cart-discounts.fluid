@@ -15,7 +15,7 @@
     <div class="space-y-1.5">
       <p
         class="text-xs"
-        x-text="free.remaining > 0 ? {{ 'cart.free_delivery_remaining' | t | json }}.replace('{amount}', $store.cart.formatMoney(free.remaining)) : {{ 'cart.free_delivery_unlocked' | t | json }}"
+        x-text="free.remaining > 0 ? {{ 'Spend {amount} more for free delivery' | t | json }}.replace('{amount}', $store.cart.formatMoney(free.remaining)) : {{ "You've unlocked free delivery" | t | json }}"
       ></p>
       <div class="h-1 w-full overflow-hidden bg-ritual-border">
         <div class="h-full bg-ritual-primary transition-[width] duration-300" :style="'width: ' + free.percent + '%'"></div>

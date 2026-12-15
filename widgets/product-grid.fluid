@@ -23,7 +23,7 @@
           {% if props.viewAllLabel != blank %}
             {{ props.viewAllLabel }}
           {% else %}
-            {{ 'general.view_all' | t }}
+            {{ 'View all' | t }}
           {% endif %}
         </a>
       {% endif %}
@@ -41,10 +41,10 @@
       {% render 'product-card', product: item %}
       {% assign shown = shown | plus: 1 %}
     {% else %}
-      <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+      <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
     {% endfor %}
     {% if shown == 0 and items.size > 0 %}
-      <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+      <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
     {% endif %}
   </div>
 </section>

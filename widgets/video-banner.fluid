@@ -76,7 +76,7 @@
         {% if props.title != blank %}
           {{ props.title }}
         {% else %}
-          {{ 'general.video_placeholder' | t }}
+          {{ 'Add a video or embed URL' | t }}
         {% endif %}
       </div>
     {% endif %}

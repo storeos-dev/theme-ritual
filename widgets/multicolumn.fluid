@@ -4,7 +4,7 @@
   {% endif %}
 
   {% if props.columns.size > 0 %}
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
       {% for column in props.columns %}
         <div class="flex flex-col gap-3 text-center">
           {% if column.icon != blank %}
@@ -20,7 +20,7 @@
           {% endif %}
           {% if column.href != blank %}
             <a class="sf-caption mt-1 uppercase tracking-wide text-ritual-fg hover:text-ritual-muted" href="{{ column.href }}">
-              {{ 'general.learn_more' | t }}
+              {{ 'Learn more' | t }}
             </a>
           {% endif %}
         </div>

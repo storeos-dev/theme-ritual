@@ -22,15 +22,15 @@
       "productId": {{ product.id | json | raw }},
       "title": {{ product.title | json | raw }},
       "labels": {
-        "soldOut": {{ 'products.sold_out' | t | json | raw }},
-        "added": {{ 'products.added' | t | json | raw }},
-        "addToCart": {{ 'products.add_to_cart' | t | json | raw }},
-        "buyNow": {{ 'products.buy_now' | t | json | raw }}
+        "soldOut": {{ 'Sold out' | t | json | raw }},
+        "added": {{ 'Added' | t | json | raw }},
+        "addToCart": {{ 'Add to cart' | t | json | raw }},
+        "buyNow": {{ 'Buy now' | t | json | raw }}
       }
     }
   </script>
 
-  <div class="grid gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+  <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
     <div class="min-w-0">
       <div class="aspect-square overflow-hidden bg-ritual-border/30">
         {% if featured %}
@@ -117,7 +117,7 @@
                 {% unless variant.available %}disabled{% endunless %}
                 {% if forloop.first %}selected{% endif %}
               >
-                {{ variant.title }}{% unless variant.available %} — {{ 'products.sold_out' | t }}{% endunless %}
+                {{ variant.title }}{% unless variant.available %} — {{ 'Sold out' | t }}{% endunless %}
               </option>
             {% endfor %}
           </select>
@@ -126,14 +126,14 @@
 
       {% if props.showQuantity %}
         <div class="mt-6">
-          <p class="sf-caption mb-2 uppercase tracking-wide text-ritual-muted">{{ 'products.quantity' | t }}</p>
+          <p class="sf-caption mb-2 uppercase tracking-wide text-ritual-muted">{{ 'Quantity' | t }}</p>
           <div class="inline-flex h-11 items-center border border-ritual-border bg-ritual-bg">
             <button
               type="button"
               class="inline-flex size-11 items-center justify-center text-ritual-muted disabled:opacity-40"
               :disabled="!available || quantity <= 1"
               @click="setQuantity(quantity - 1)"
-              aria-label="{{ 'cart.decrease' | t }}"
+              aria-label="{{ 'Decrease quantity' | t }}"
             >−</button>
             <input
               class="w-10 border-0 bg-transparent text-center text-sm font-medium tabular-nums text-ritual-fg outline-none"
@@ -150,7 +150,7 @@
               class="inline-flex size-11 items-center justify-center text-ritual-muted disabled:opacity-40"
               :disabled="!available || quantity >= 99"
               @click="setQuantity(quantity + 1)"
-              aria-label="{{ 'cart.increase' | t }}"
+              aria-label="{{ 'Increase quantity' | t }}"
             >+</button>
           </div>
         </div>
@@ -187,7 +187,7 @@
       </div>
 
       {% if props.showDescription and product.description != blank %}
-        <div class="sf-body mt-10 space-y-3 border-t border-ritual-border pt-8 text-ritual-muted [&_a]:underline [&_p+p]:mt-3">
+        <div class="ritual-rich sf-body mt-10 space-y-3 border-t border-ritual-border pt-8 text-ritual-muted [&_a]:underline [&_p+p]:mt-3">
           {{ product.description }}
         </div>
       {% endif %}
@@ -196,7 +196,7 @@
 
   {% if props.showSpecs and product.technical_specs.size > 0 %}
     <div class="mt-14 border-t border-ritual-border pt-10 md:mt-16">
-      <h2 class="sf-heading text-xl">{{ 'products.specifications' | t }}</h2>
+      <h2 class="sf-heading text-xl">{{ 'Specifications' | t }}</h2>
       <table class="mt-6 w-full max-w-2xl text-left text-sm">
         <tbody class="divide-y divide-ritual-border">
           {% for spec in product.technical_specs %}

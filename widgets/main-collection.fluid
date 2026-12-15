@@ -8,18 +8,18 @@
 {% endif %}
 
 {% capture filters %}
-  <nav aria-label="{{ 'collections.filters' | t }}">
+  <nav aria-label="{{ 'Collections' | t }}">
     {% if props.sidebarTitle != blank %}
       <p class="sf-caption mb-3 uppercase tracking-wide text-ritual-muted">{{ props.sidebarTitle }}</p>
     {% else %}
-      <p class="sf-caption mb-3 uppercase tracking-wide text-ritual-muted">{{ 'collections.filters' | t }}</p>
+      <p class="sf-caption mb-3 uppercase tracking-wide text-ritual-muted">{{ 'Collections' | t }}</p>
     {% endif %}
     <ul class="{% if filter_layout == 'top' %}flex gap-2 overflow-x-auto pb-1{% else %}flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0{% endif %}">
       <li>
         <a
           class="block whitespace-nowrap text-sm {% if collection.handle == 'all' %}font-semibold text-ritual-fg{% else %}text-ritual-muted hover:text-ritual-fg{% endif %}"
           href="{{ 'all' | collection_href: current_sort, 1, request.q }}"
-        >{{ 'collections.all_products' | t }}</a>
+        >{{ 'All products' | t }}</a>
       </li>
       {% for item in collections %}
         <li>
@@ -34,19 +34,19 @@
 {% endcapture %}
 
 {% capture sort_links %}
-  <div class="flex flex-wrap items-center gap-3 text-sm" role="group" aria-label="{{ 'collections.sort' | t }}">
+  <div class="flex flex-wrap items-center gap-3 text-sm" role="group" aria-label="{{ 'Sort' | t }}">
     <a
       class="{% if current_sort == 'newest' %}font-semibold text-ritual-fg{% else %}text-ritual-muted hover:text-ritual-fg{% endif %}"
       href="{{ collection.handle | collection_href: 'newest', 1, request.q }}"
-    >{{ 'collections.sort_newest' | t }}</a>
+    >{{ 'Newest' | t }}</a>
     <a
       class="{% if current_sort == 'oldest' %}font-semibold text-ritual-fg{% else %}text-ritual-muted hover:text-ritual-fg{% endif %}"
       href="{{ collection.handle | collection_href: 'oldest', 1, request.q }}"
-    >{{ 'collections.sort_oldest' | t }}</a>
+    >{{ 'Oldest' | t }}</a>
     <a
       class="{% if current_sort == 'title' %}font-semibold text-ritual-fg{% else %}text-ritual-muted hover:text-ritual-fg{% endif %}"
       href="{{ collection.handle | collection_href: 'title', 1, request.q }}"
-    >{{ 'collections.sort_title' | t }}</a>
+    >{{ 'Title' | t }}</a>
   </div>
 {% endcapture %}
 
@@ -55,7 +55,7 @@
     {% for product in collection.products %}
       {% render 'product-card', product: product %}
     {% else %}
-      <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+      <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
     {% endfor %}
   </div>
 {% endcapture %}
@@ -67,21 +67,21 @@
         <a
           class="font-medium text-ritual-fg hover:text-ritual-muted"
           href="{{ collection.handle | collection_href: current_sort, collection.previous_page, request.q }}"
-        >{{ 'collections.previous' | t }}</a>
+        >{{ 'Previous' | t }}</a>
       {% else %}
-        <span class="text-ritual-muted">{{ 'collections.previous' | t }}</span>
+        <span class="text-ritual-muted">{{ 'Previous' | t }}</span>
       {% endif %}
       <span class="sf-caption uppercase tracking-wide text-ritual-muted">
-        {{ 'collections.page' | t }} {{ collection.current_page }}
+        {{ 'Page' | t }} {{ collection.current_page }}
         {% if collection.pages > 1 %}/ {{ collection.pages }}{% endif %}
       </span>
       {% if collection.next_page %}
         <a
           class="font-medium text-ritual-fg hover:text-ritual-muted"
           href="{{ collection.handle | collection_href: current_sort, collection.next_page, request.q }}"
-        >{{ 'collections.next' | t }}</a>
+        >{{ 'Next' | t }}</a>
       {% else %}
-        <span class="text-ritual-muted">{{ 'collections.next' | t }}</span>
+        <span class="text-ritual-muted">{{ 'Next' | t }}</span>
       {% endif %}
     </div>
   {% endif %}
@@ -98,7 +98,7 @@
           {% endif %}
           {% if props.showCount %}
             <p class="sf-caption mt-3 uppercase tracking-wide text-ritual-muted">
-              {{ collection.products_count }} {{ 'collections.products' | t }}
+              {{ collection.products_count }} {{ 'products' | t }}
             </p>
           {% endif %}
         </div>
@@ -116,16 +116,16 @@
       {% endif %}
       {% if props.showCount %}
         <p class="sf-caption mt-4 uppercase tracking-wide text-ritual-muted">
-          {{ collection.products_count }} {{ 'collections.products' | t }}
+          {{ collection.products_count }} {{ 'products' | t }}
         </p>
       {% endif %}
     </header>
-    <div class="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
       <aside class="lg:sticky lg:top-24 lg:self-start">
         {{ filters | raw }}
         {% if props.showSort %}
           <div class="mt-8 hidden lg:block">
-            <p class="sf-caption mb-3 uppercase tracking-wide text-ritual-muted">{{ 'collections.sort' | t }}</p>
+            <p class="sf-caption mb-3 uppercase tracking-wide text-ritual-muted">{{ 'Sort' | t }}</p>
             {{ sort_links | raw }}
           </div>
         {% endif %}

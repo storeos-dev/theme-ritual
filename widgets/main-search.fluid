@@ -9,10 +9,10 @@
 
 <section class="page-width mx-auto px-5 py-10 md:py-14">
   <header class="mb-8 max-w-2xl md:mb-10">
-    <h1 class="sf-heading">{{ 'search.title' | t }}</h1>
+    <h1 class="sf-heading">{{ 'Search' | t }}</h1>
     {% if search.performed %}
       <p class="sf-caption mt-3 uppercase tracking-wide text-ritual-muted">
-        {{ search.results_count }} {{ 'search.results' | t }}
+        {{ search.results_count }} {{ 'results' | t }}
         {% if search.terms != blank %}
           <span class="normal-case tracking-normal"> · “{{ search.terms }}”</span>
         {% endif %}
@@ -26,20 +26,20 @@
     method="get"
     role="search"
   >
-    <label class="sr-only" for="ritual-main-search">{{ 'search.placeholder' | t }}</label>
+    <label class="sr-only" for="ritual-main-search">{{ 'Search' | t }}</label>
     <input
       id="ritual-main-search"
       class="min-w-0 flex-1 border-0 bg-transparent px-4 py-3 text-sm text-ritual-fg outline-none placeholder:text-ritual-muted"
       type="search"
       name="q"
       value="{{ search.terms }}"
-      placeholder="{{ 'search.placeholder' | t }}"
+      placeholder="{{ 'Search' | t }}"
       autocomplete="off"
     >
     <button
       class="shrink-0 bg-ritual-primary px-5 text-sm font-medium text-ritual-bg transition-colors duration-200 hover:opacity-90"
       type="submit"
-    >{{ 'search.submit' | t }}</button>
+    >{{ 'Search' | t }}</button>
   </form>
 
   {% if search.performed %}
@@ -47,7 +47,7 @@
       {% for product in search.results %}
         {% render 'product-card', product: product %}
       {% else %}
-        <p class="col-span-full text-sm text-ritual-muted">{{ 'search.no_results' | t }}</p>
+        <p class="col-span-full text-sm text-ritual-muted">{{ 'No products match your search.' | t }}</p>
       {% endfor %}
     </div>
   {% elsif props.emptyHint != blank %}

@@ -11,7 +11,7 @@
     type="button"
     class="absolute inset-0 bg-black/30"
     @click="$store.cart.setOpen(false)"
-    aria-label="{{ 'general.close' | t }}"
+    aria-label="{{ 'Close' | t }}"
   ></button>
 
   <aside
@@ -31,7 +31,7 @@
           <path d="M5 6.5h10l-.7 8.2a1.5 1.5 0 0 1-1.5 1.3H7.2a1.5 1.5 0 0 1-1.5-1.3L5 6.5Z" stroke="currentColor" stroke-width="1.5"/>
           <path d="M7.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <span>{{ 'cart.title' | t }}</span>
+        <span>{{ 'Shopping cart' | t }}</span>
         <span
           class="inline-flex size-5 items-center justify-center rounded-full bg-ritual-primary text-[11px] font-medium text-ritual-bg"
           x-show="$store.cart.totalItems > 0"
@@ -43,7 +43,7 @@
         type="button"
         class="inline-flex size-10 items-center justify-center text-ritual-muted hover:text-ritual-fg"
         @click="$store.cart.setOpen(false)"
-        aria-label="{{ 'general.close' | t }}"
+        aria-label="{{ 'Close' | t }}"
       >
         <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -53,7 +53,7 @@
 
     <div class="min-h-0 flex-1 overflow-y-auto">
       <template x-if="$store.cart.ready && $store.cart.lineItems.length === 0">
-        <p class="px-5 py-8 text-sm text-ritual-muted">{{ 'cart.empty' | t }}</p>
+        <p class="px-5 py-8 text-sm text-ritual-muted">{{ 'Your cart is empty.' | t }}</p>
       </template>
 
       <ul class="divide-y divide-ritual-border">
@@ -86,9 +86,9 @@
                 </div>
                 <button
                   type="button"
-                  class="shrink-0 text-ritual-muted hover:text-ritual-fg"
+                  class="-m-2 shrink-0 p-2 text-ritual-muted hover:text-ritual-fg"
                   @click="$store.cart.removeItem(item.productId, item.variantId, item.offerId)"
-                  :aria-label="'{{ 'cart.remove' | t }} ' + item.product.name"
+                  :aria-label="'{{ 'Remove' | t }} ' + item.product.name"
                 >
                   <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -102,14 +102,14 @@
                     type="button"
                     class="inline-flex size-8 items-center justify-center text-ritual-fg"
                     @click="$store.cart.adjustQuantity(item.productId, item.quantity - 1, item.variantId, item.offerId)"
-                    aria-label="{{ 'cart.decrease' | t }}"
+                    aria-label="{{ 'Decrease quantity' | t }}"
                   >−</button>
                   <span class="min-w-8 text-center text-sm" x-text="item.quantity"></span>
                   <button
                     type="button"
                     class="inline-flex size-8 items-center justify-center text-ritual-fg"
                     @click="$store.cart.adjustQuantity(item.productId, item.quantity + 1, item.variantId, item.offerId)"
-                    aria-label="{{ 'cart.increase' | t }}"
+                    aria-label="{{ 'Increase quantity' | t }}"
                   >+</button>
                 </div>
                 <p
@@ -119,8 +119,8 @@
               </div>
 
               <div class="mt-3 flex items-center justify-between gap-3 text-sm" x-show="item.offerId" x-cloak>
-                <span class="text-ritual-muted">{{ 'cart.free' | t }} · Qty <span x-text="item.quantity"></span></span>
-                <span class="font-medium">{{ 'cart.free' | t }}</span>
+                <span class="text-ritual-muted">{{ 'Free' | t }} · Qty <span x-text="item.quantity"></span></span>
+                <span class="font-medium">{{ 'Free' | t }}</span>
               </div>
             </div>
           </li>
@@ -130,22 +130,22 @@
 
     <footer class="space-y-3 border-t border-ritual-border px-5 py-4">
       <div class="flex items-center justify-between text-sm">
-        <span>{{ 'cart.subtotal' | t }}</span>
+        <span>{{ 'Subtotal' | t }}</span>
         <span class="font-semibold" x-text="$store.cart.formatMoney($store.cart.subTotalAmount)"></span>
       </div>
       {% render 'cart-discounts' %}
-      <p class="text-xs text-ritual-muted">{{ 'cart.shipping_note' | t }}</p>
+      <p class="text-xs text-ritual-muted">{{ 'Delivery charge will be calculated at checkout' | t }}</p>
       <a
         class="flex w-full items-center justify-center bg-ritual-primary px-5 py-3 text-sm font-medium text-ritual-bg"
         href="/checkout"
         @click="$store.cart.setOpen(false)"
         x-show="$store.cart.lineItems.length > 0"
-      >{{ 'cart.checkout' | t }}</a>
+      >{{ 'Proceed to checkout' | t }}</a>
       <button
         type="button"
         class="flex w-full items-center justify-center border border-ritual-border px-5 py-3 text-sm font-medium text-ritual-fg"
         @click="$store.cart.setOpen(false)"
-      >{{ 'cart.continue' | t }}</button>
+      >{{ 'Continue shopping' | t }}</button>
     </footer>
   </aside>
 </div>

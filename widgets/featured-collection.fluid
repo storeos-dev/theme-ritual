@@ -11,7 +11,7 @@
         {% if props.viewAllLabel != blank %}
           {{ props.viewAllLabel }}
         {% else %}
-          {{ 'general.view_all' | t }}
+          {{ 'View all' | t }}
         {% endif %}
       </a>
     {% endif %}
@@ -21,7 +21,7 @@
     {% for product in items limit: props.limit %}
       {% render 'product-card', product: product %}
     {% else %}
-      <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+      <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
     {% endfor %}
   </div>
 </section>

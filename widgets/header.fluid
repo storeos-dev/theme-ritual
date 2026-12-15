@@ -10,7 +10,7 @@
       @click="menuOpen = true; searchOpen = false"
       :aria-expanded="menuOpen.toString()"
       aria-controls="ritual-mobile-menu"
-      aria-label="{{ 'general.menu' | t }}"
+      aria-label="{{ 'Menu' | t }}"
     >
       <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -28,13 +28,13 @@
       {% endif %}
     </a>
 
-    <nav class="hidden min-w-0 flex-1 items-center gap-6 md:flex" aria-label="{{ 'general.main_nav' | t }}">
+    <nav class="hidden min-w-0 flex-1 items-center gap-6 md:flex" aria-label="{{ 'Main' | t }}">
       {% if props.links.size > 0 %}
         {% for link in props.links %}
           <a class="text-sm tracking-wide text-ritual-fg hover:text-ritual-muted" href="{{ link.href }}">{{ link.label }}</a>
         {% endfor %}
       {% else %}
-        <a class="text-sm tracking-wide text-ritual-fg hover:text-ritual-muted" href="/collections/all">{{ 'general.shop_all' | t }}</a>
+        <a class="text-sm tracking-wide text-ritual-fg hover:text-ritual-muted" href="/collections/all">{{ 'Shop all' | t }}</a>
         {% for collection in collections limit: props.menuCollections %}
           <a class="text-sm tracking-wide text-ritual-fg hover:text-ritual-muted" href="{{ collection.url }}">{{ collection.title }}</a>
         {% endfor %}
@@ -49,7 +49,7 @@
           @click="searchOpen = !searchOpen; menuOpen = false; if (searchOpen) $nextTick(() => $refs.searchInput?.focus())"
           :aria-expanded="searchOpen.toString()"
           aria-controls="ritual-search"
-          aria-label="{{ 'search.title' | t }}"
+          aria-label="{{ 'Search' | t }}"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
@@ -62,7 +62,7 @@
         <a
           class="hidden size-10 items-center justify-center rounded-sm text-ritual-fg sm:inline-flex"
           href="/account"
-          aria-label="{{ 'general.account' | t }}"
+          aria-label="{{ 'Account' | t }}"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <circle cx="10" cy="7" r="3.25" stroke="currentColor" stroke-width="1.5"/>
@@ -78,7 +78,7 @@
           @click="searchOpen = false; menuOpen = false; $store.cart.setOpen(true)"
           :aria-expanded="$store.cart.open.toString()"
           aria-controls="ritual-cart-drawer"
-          aria-label="{{ 'general.cart' | t }}"
+          aria-label="{{ 'Cart' | t }}"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 6.5h10l-.7 8.2a1.5 1.5 0 0 1-1.5 1.3H7.2a1.5 1.5 0 0 1-1.5-1.3L5 6.5Z" stroke="currentColor" stroke-width="1.5"/>
@@ -104,22 +104,22 @@
       x-transition
     >
       <form class="page-width mx-auto flex items-center gap-3 px-5 py-4" action="/search" method="get" role="search">
-        <label class="sr-only" for="ritual-search-input">{{ 'search.title' | t }}</label>
+        <label class="sr-only" for="ritual-search-input">{{ 'Search' | t }}</label>
         <input
           id="ritual-search-input"
           class="min-w-0 flex-1 border-0 bg-transparent text-base text-ritual-fg outline-none placeholder:text-ritual-muted"
           type="search"
           name="q"
-          placeholder="{{ 'search.placeholder' | t }}"
+          placeholder="{{ 'Search' | t }}"
           autocomplete="off"
           x-ref="searchInput"
         >
-        <button class="text-sm font-medium tracking-wide" type="submit">{{ 'search.submit' | t }}</button>
+        <button class="text-sm font-medium tracking-wide" type="submit">{{ 'Search' | t }}</button>
         <button
           class="inline-flex size-10 items-center justify-center text-ritual-muted"
           type="button"
           @click="searchOpen = false"
-          aria-label="{{ 'general.close' | t }}"
+          aria-label="{{ 'Close' | t }}"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -139,11 +139,11 @@
       type="button"
       class="absolute inset-0 bg-black/30"
       @click="menuOpen = false"
-      aria-label="{{ 'general.close' | t }}"
+      aria-label="{{ 'Close' | t }}"
     ></button>
     <nav
       class="absolute inset-y-0 left-0 flex w-[min(100%,20rem)] flex-col gap-1 overflow-y-auto bg-ritual-bg p-6 shadow-xl"
-      aria-label="{{ 'general.main_nav' | t }}"
+      aria-label="{{ 'Main' | t }}"
       @click.outside="menuOpen = false"
       x-show="menuOpen"
       x-transition:enter="transition ease-out duration-200"
@@ -154,12 +154,12 @@
       x-transition:leave-end="-translate-x-full"
     >
       <div class="mb-4 flex items-center justify-between">
-        <span class="text-sm font-medium tracking-wide uppercase">{{ 'general.menu' | t }}</span>
+        <span class="text-sm font-medium tracking-wide uppercase">{{ 'Menu' | t }}</span>
         <button
           type="button"
           class="inline-flex size-10 items-center justify-center text-ritual-muted"
           @click="menuOpen = false"
-          aria-label="{{ 'general.close' | t }}"
+          aria-label="{{ 'Close' | t }}"
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -171,7 +171,7 @@
           <a class="border-b border-ritual-border py-3 text-base" href="{{ link.href }}">{{ link.label }}</a>
         {% endfor %}
       {% else %}
-        <a class="border-b border-ritual-border py-3 text-base" href="/collections/all">{{ 'general.shop_all' | t }}</a>
+        <a class="border-b border-ritual-border py-3 text-base" href="/collections/all">{{ 'Shop all' | t }}</a>
         {% for collection in collections limit: props.menuCollections %}
           <a class="border-b border-ritual-border py-3 text-base" href="{{ collection.url }}">{{ collection.title }}</a>
         {% endfor %}

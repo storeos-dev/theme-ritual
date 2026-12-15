@@ -6,7 +6,7 @@
 >
   <header class="mb-8 md:mb-10">
     <h1 class="sf-heading">
-      {% if props.heading != blank %}{{ props.heading }}{% else %}{{ 'checkout.title' | t }}{% endif %}
+      {% if props.heading != blank %}{{ props.heading }}{% else %}{{ 'Checkout' | t }}{% endif %}
     </h1>
     {% if props.subtitle != blank %}
       <p class="sf-body mt-2 text-ritual-muted">{{ props.subtitle }}</p>
@@ -14,7 +14,7 @@
   </header>
 
   <template x-if="!$store.cart.ready || !tenantReady">
-    <p class="text-sm text-ritual-muted">{{ 'checkout.loading' | t }}</p>
+    <p class="text-sm text-ritual-muted">{{ 'Loading checkout…' | t }}</p>
   </template>
 
   <template x-if="tenantReady && tenantError">
@@ -23,13 +23,13 @@
 
   <template x-if="$store.cart.ready && tenantReady && !tenantError && $store.cart.lineItems.length === 0">
     <div class="max-w-lg space-y-4">
-      <p class="text-sm text-ritual-muted">{{ 'cart.empty' | t }}</p>
-      <a class="inline-flex text-sm font-medium underline" href="/collections/all">{{ 'cart.continue' | t }}</a>
+      <p class="text-sm text-ritual-muted">{{ 'Your cart is empty.' | t }}</p>
+      <a class="inline-flex text-sm font-medium underline" href="/collections/all">{{ 'Continue shopping' | t }}</a>
     </div>
   </template>
 
   <div
-    class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14"
+    class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14"
     x-show="$store.cart.ready && tenantReady && !tenantError && $store.cart.lineItems.length > 0"
     x-cloak
   >
@@ -42,11 +42,11 @@
       ></p>
 
       <div class="space-y-4">
-        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'checkout.contact' | t }}</h2>
+        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'Contact' | t }}</h2>
 
         <label class="block" x-show="visible(fields.name)">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.name' | t }}
+            {{ 'Name' | t }}
             <span class="ml-0.5 text-red-600" x-show="required(fields.name)" aria-hidden="true">*</span>
           </span>
           <input class="{{ field_class }}" type="text" name="name" autocomplete="name" :required="visible(fields.name) && required(fields.name)" x-model="name">
@@ -54,7 +54,7 @@
 
         <label class="block" x-show="visible(fields.phone)">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.phone' | t }}
+            {{ 'Phone' | t }}
             <span class="ml-0.5 text-red-600" x-show="required(fields.phone)" aria-hidden="true">*</span>
           </span>
           <input class="{{ field_class }}" type="tel" name="phoneNumber" autocomplete="tel" placeholder="01XXXXXXXXX" :required="visible(fields.phone) && required(fields.phone)" x-model="phone">
@@ -62,7 +62,7 @@
 
         <label class="block" x-show="visible(fields.email)">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.email' | t }}
+            {{ 'Email' | t }}
             <span class="ml-0.5 text-red-600" x-show="required(fields.email)" aria-hidden="true">*</span>
           </span>
           <input class="{{ field_class }}" type="email" name="email" autocomplete="email" :required="visible(fields.email) && required(fields.email)" x-model="email">
@@ -71,7 +71,7 @@
 
       <div class="space-y-4 border-t border-ritual-border pt-6" x-show="visible(fields.shippingAddress)">
         <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">
-          {{ 'checkout.shipping' | t }}
+          {{ 'Shipping address' | t }}
           <span class="ml-0.5 normal-case tracking-normal text-red-600" x-show="required(fields.shippingAddress)" aria-hidden="true">*</span>
         </h2>
 
@@ -102,11 +102,11 @@
       </div>
 
       <div class="space-y-4 border-t border-ritual-border pt-6" x-show="visible(fields.deliveryArea) || areas.length > 0">
-        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'checkout.delivery' | t }}</h2>
+        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'Delivery' | t }}</h2>
 
         <label class="block" x-show="visible(fields.deliveryArea)">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.delivery_area' | t }}
+            {{ 'Delivery area' | t }}
             <span class="ml-0.5 text-red-600" x-show="required(fields.deliveryArea)" aria-hidden="true">*</span>
           </span>
           <select
@@ -125,7 +125,7 @@
 
         <label class="block" x-show="visible(fields.deliveryArea) && subAreas.length > 0">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.delivery_sub_area' | t }}
+            {{ 'Area' | t }}
             <span x-text="selectedArea ? (' in ' + selectedArea) : ''"></span>
             <span class="ml-0.5 text-red-600" x-show="required(fields.deliveryArea)" aria-hidden="true">*</span>
           </span>
@@ -135,7 +135,7 @@
             :required="visible(fields.deliveryArea) && required(fields.deliveryArea) && subAreas.length > 0"
             x-model="deliverySubArea"
           >
-            <option value="">{{ 'checkout.choose_sub_area' | t }}</option>
+            <option value="">{{ 'Choose your area' | t }}</option>
             <template x-for="subArea in subAreas" :key="subArea">
               <option :value="subArea" x-text="subAreaOptionLabel(subArea)"></option>
             </template>
@@ -146,7 +146,7 @@
       <div class="space-y-4 border-t border-ritual-border pt-6" x-show="visible(fields.notes)">
         <label class="block">
           <span class="sf-caption mb-1.5 block text-ritual-muted">
-            {{ 'checkout.notes' | t }}
+            {{ 'Notes' | t }}
             <span class="ml-0.5 text-red-600" x-show="required(fields.notes)" aria-hidden="true">*</span>
           </span>
           <textarea class="min-h-20 {{ field_class }}" name="notes" :required="visible(fields.notes) && required(fields.notes)" x-model="notes"></textarea>
@@ -154,7 +154,7 @@
       </div>
 
       <div class="space-y-4 border-t border-ritual-border pt-6" x-show="visibleCustomFields.length > 0">
-        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'checkout.more_details' | t }}</h2>
+        <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'More details' | t }}</h2>
         <template x-for="field in visibleCustomFields" :key="field.key">
           <label class="block">
             <span class="sf-caption mb-1.5 block text-ritual-muted">
@@ -200,26 +200,26 @@
             type="button"
             class="text-sm font-medium text-ritual-fg underline underline-offset-2 hover:text-ritual-muted"
             @click="couponOpen = true"
-          >{{ 'checkout.apply_coupon' | t }}</button>
+          >{{ 'Apply coupon?' | t }}</button>
         </template>
 
         <div class="space-y-2" x-show="couponOpen || couponApplied" x-cloak>
           <label class="block">
-            <span class="sf-caption mb-1.5 block text-ritual-muted">{{ 'checkout.coupon' | t }}</span>
+            <span class="sf-caption mb-1.5 block text-ritual-muted">{{ 'Coupon code' | t }}</span>
             <input
               class="{{ field_class }}"
               type="text"
               name="couponCode"
               :disabled="pending || !!couponApplied"
               x-model="couponCode"
-              placeholder="{{ 'checkout.coupon_placeholder' | t }}"
+              placeholder="{{ 'Have a coupon?' | t }}"
             >
           </label>
           <div class="flex flex-wrap items-center gap-3">
             <template x-if="couponApplied">
               <div class="flex flex-wrap items-center gap-3 text-sm">
-                <span class="text-green-700" x-text="'{{ 'checkout.coupon_applied' | t }} (−' + $store.cart.formatMoney(couponApplied.amount) + ')'"></span>
-                <button type="button" class="underline underline-offset-2" @click="clearCoupon()" :disabled="pending">{{ 'checkout.remove_coupon' | t }}</button>
+                <span class="text-green-700" x-text="'{{ 'Coupon applied' | t }} (−' + $store.cart.formatMoney(couponApplied.amount) + ')'"></span>
+                <button type="button" class="underline underline-offset-2" @click="clearCoupon()" :disabled="pending">{{ 'Remove' | t }}</button>
               </div>
             </template>
             <template x-if="!couponApplied">
@@ -229,8 +229,8 @@
                   class="bg-ritual-primary px-3 py-1.5 font-medium text-ritual-bg disabled:opacity-50"
                   @click="applyCoupon()"
                   :disabled="pending || !couponCode.trim()"
-                >{{ 'checkout.apply' | t }}</button>
-                <button type="button" class="text-ritual-muted underline underline-offset-2" @click="couponOpen = false; couponFailure = null">{{ 'general.close' | t }}</button>
+                >{{ 'Apply' | t }}</button>
+                <button type="button" class="text-ritual-muted underline underline-offset-2" @click="couponOpen = false; couponFailure = null">{{ 'Close' | t }}</button>
               </div>
             </template>
           </div>
@@ -239,24 +239,24 @@
       </div>
 
       <fieldset class="space-y-3 border-t border-ritual-border pt-6" x-show="payments.enableCod || payments.enableOnline">
-        <legend class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'checkout.payment' | t }}</legend>
+        <legend class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'Payment' | t }}</legend>
 
         <label class="flex items-center gap-2 text-sm" x-show="payments.enableCod">
           <input type="radio" name="paymentMethod" value="COD" x-model="paymentMethod">
-          <span>{{ 'checkout.cod' | t }}</span>
+          <span>{{ 'Cash on delivery' | t }}</span>
         </label>
 
         <div x-show="payments.enableOnline">
           <label class="flex items-center gap-2 text-sm">
             <input type="radio" name="paymentMethod" value="ONLINE" x-model="paymentMethod">
-            <span>{{ 'checkout.online' | t }}</span>
+            <span>{{ 'Online payment' | t }}</span>
           </label>
           <div class="mt-3 ml-6 space-y-2" x-show="paymentMethod === 'ONLINE'" x-cloak>
             <p class="text-sm text-ritual-muted" x-show="!(payments.enabledOnlineProviders || []).length">
-              {{ 'checkout.no_provider' | t }}
+              {{ 'No online payment provider is configured for this store.' | t }}
             </p>
             <label class="block" x-show="(payments.enabledOnlineProviders || []).length">
-              <span class="sf-caption mb-1.5 block text-ritual-muted">{{ 'checkout.provider' | t }}</span>
+              <span class="sf-caption mb-1.5 block text-ritual-muted">{{ 'Payment provider' | t }}</span>
               <select class="{{ field_class }}" name="paymentProvider" x-model="paymentProvider">
                 <template x-for="provider in payments.enabledOnlineProviders" :key="provider">
                   <option :value="provider" x-text="providerLabel(provider)"></option>
@@ -273,12 +273,12 @@
         :disabled="pending"
       >
         <span x-show="!pending" x-text="placeLabel"></span>
-        <span x-show="pending" x-cloak>{{ 'checkout.placing' | t }}</span>
+        <span x-show="pending" x-cloak>{{ 'Placing order…' | t }}</span>
       </button>
     </form>
 
     <aside class="border border-ritual-border p-5 lg:sticky lg:top-24 lg:self-start">
-      <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'checkout.summary' | t }}</h2>
+      <h2 class="text-sm font-medium uppercase tracking-wide text-ritual-muted">{{ 'Order summary' | t }}</h2>
       <ul class="mt-4 divide-y divide-ritual-border">
         <template x-for="item in $store.cart.lineItems" :key="$store.cart.lineKey(item)">
           <li class="flex gap-3 py-3 text-sm">
@@ -301,29 +301,29 @@
             </div>
             <span
               class="shrink-0 font-medium"
-              x-text="item.offerId ? '{{ 'cart.free' | t }}' : $store.cart.formatMoney(item.product.unitPrice * item.quantity)"
+              x-text="item.offerId ? '{{ 'Free' | t }}' : $store.cart.formatMoney(item.product.unitPrice * item.quantity)"
             ></span>
           </li>
         </template>
       </ul>
       <div class="mt-4 space-y-2 border-t border-ritual-border pt-4 text-sm">
         <div class="flex items-center justify-between">
-          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ 'Subtotal' | t }}</span>
           <span x-text="$store.cart.formatMoney($store.cart.subTotalAmount)"></span>
         </div>
         <div class="flex items-center justify-between text-ritual-muted">
-          <span>{{ 'checkout.delivery_charge' | t }}</span>
+          <span>{{ 'Delivery' | t }}</span>
           <span x-text="$store.cart.formatMoney(deliveryCharge)"></span>
         </div>
         {%- comment -%} Store discounts: each automatic offer and the code, as the order will apply them. {%- endcomment -%}
         <template x-for="application in $store.discounts.applications" :key="application.discountId">
           <div class="flex items-center justify-between gap-3 text-ritual-muted">
-            <span x-text="application.title || {{ 'checkout.discount' | t | json }}"></span>
+            <span x-text="application.title || {{ 'Discount' | t | json }}"></span>
             <span class="shrink-0" x-text="'-' + $store.cart.formatMoney(application.amount)"></span>
           </div>
         </template>
         <div class="flex items-center justify-between border-t border-ritual-border pt-2 font-semibold">
-          <span>{{ 'checkout.total' | t }}</span>
+          <span>{{ 'Total' | t }}</span>
           <span x-text="$store.cart.formatMoney(totalAmount)"></span>
         </div>
         <ul class="space-y-1 pt-1 text-xs text-ritual-muted" x-show="$store.discounts.hints.length > 0" x-cloak>

@@ -5,18 +5,18 @@
     </svg>
   </div>
   <h1 class="sf-heading mt-6">
-    {% if props.heading != blank %}{{ props.heading }}{% else %}{{ 'checkout.thank_you' | t }}{% endif %}
+    {% if props.heading != blank %}{{ props.heading }}{% else %}{{ 'Thank you' | t }}{% endif %}
   </h1>
   <p class="sf-body mx-auto mt-3 max-w-md text-ritual-muted">
     {% if props.subtitle != blank %}
       {{ props.subtitle }}
     {% else %}
-      {{ 'checkout.thank_you_body' | t }}
+      {{ 'Your order has been placed. We will confirm it shortly.' | t }}
     {% endif %}
   </p>
   {% if order.invoice_uid != blank %}
     <p class="sf-caption mt-5 uppercase tracking-wide text-ritual-muted">
-      {{ 'checkout.order_id' | t }}
+      {{ 'Order' | t }}
       <span class="ml-1 font-medium normal-case tracking-normal text-ritual-fg">{{ order.invoice_uid }}</span>
     </p>
   {% endif %}
@@ -24,11 +24,11 @@
     <a
       class="inline-flex items-center justify-center bg-ritual-primary px-5 py-3 text-sm font-medium text-ritual-bg"
       href="/"
-    >{{ 'checkout.back_home' | t }}</a>
+    >{{ 'Back to home' | t }}</a>
     <a
       class="inline-flex items-center justify-center border border-ritual-border px-5 py-3 text-sm font-medium text-ritual-fg"
       href="/collections/all"
-    >{{ 'cart.continue' | t }}</a>
+    >{{ 'Continue shopping' | t }}</a>
   </div>
 </section>
 

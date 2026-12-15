@@ -269,6 +269,9 @@
   .col-span-full {
     grid-column: 1 / -1;
   }
+  .-m-2 {
+    margin: calc(var(--spacing) * -2);
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -334,6 +337,12 @@
   }
   .ml-auto {
     margin-left: auto;
+  }
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
   .block {
     display: block;
@@ -726,6 +735,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
   }
   .p-5 {
     padding: calc(var(--spacing) * 5);
@@ -1345,6 +1357,37 @@
   }
   .storeos-widget--header #ritual-cart-drawer {
     display: contents;
+  }
+}
+.ritual-rich {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ritual-rich img, .ritual-rich video, .ritual-rich iframe {
+  max-width: 100%;
+  height: auto;
+}
+.ritual-rich table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.ritual-rich pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.ritual-rich th, .ritual-rich td {
+  border: 1px solid var(--color-ritual-border);
+  padding: 0.5em 0.75em;
+}
+.line-clamp-1, .line-clamp-2, .line-clamp-3 {
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    font-size: 16px;
   }
 }
 @property --tw-translate-x {
