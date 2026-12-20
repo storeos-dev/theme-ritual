@@ -1,12 +1,15 @@
 import {
+  authCookie,
   cartIdKey,
   newCartId,
   readConfig,
   readCookie,
   writeCookie,
 } from "./config.js";
+import { reachableContact } from "./contact.js";
 
 const SYNC_MS = 400;
+const CONTACT_SYNC_MS = 1000;
 
 function sameLine(item, productId, variantId, offerId) {
   return (
@@ -31,6 +34,8 @@ export function createCartStore() {
     open: false,
     cartId: "",
     lineItems: [],
+    /** Shopper contact saved with the bag (see contact.js). */
+    contact: null,
     currency: config.currency,
 
     get totalItems() {
@@ -132,6 +137,8 @@ export function createCartStore() {
           if (Array.isArray(remote?.lineItems) && remote.lineItems.length) {
             this.lineItems = remote.lineItems;
             previousCount = remote.lineItems.length;
+            // Every save replaces the contact, so keep the one already there.
+            this.contact = reachableContact(remote.contact) ?? null;
           }
         }
       } catch {
@@ -139,9 +146,23 @@ export function createCartStore() {
       } finally {
         this.ready = true;
       }
+      // Bag filled before signing in: save it again with the shopper's account.
+      if (this.lineItems.length && !this.contact && this.authToken()) {
+        this.scheduleSync();
+      }
     },
 
-    scheduleSync() {
+    authToken() {
+      return readCookie(authCookie(config.tenant));
+    },
+
+    /** Merge what the shopper typed at checkout; an empty value removes it. */
+    setContact(patch) {
+      this.contact = { ...this.contact, ...patch };
+      this.scheduleSync(CONTACT_SYNC_MS);
+    },
+
+    scheduleSync(delay = SYNC_MS) {
       if (!this.ready || !config.tenant) return;
       if (skipNextSync) {
         skipNextSync = false;
@@ -151,15 +172,18 @@ export function createCartStore() {
       window.clearTimeout(syncTimer);
       syncTimer = window.setTimeout(() => {
         void this.sync();
-      }, SYNC_MS);
+      }, delay);
     },
 
     async sync() {
+      // A save still waiting would bring the bag back after the order is placed.
+      window.clearTimeout(syncTimer);
       if (!config.tenant || !this.cartId) return;
       if (this.lineItems.length === 0) {
         if (previousCount > 0) {
           const oldId = this.cartId;
           this.rememberCartId(newCartId());
+          this.contact = null;
           try {
             await this.api(`/api/v1/carts/${encodeURIComponent(oldId)}`, {
               method: "DELETE",
@@ -172,12 +196,16 @@ export function createCartStore() {
         return;
       }
       previousCount = this.lineItems.length;
+      // Signed in: the API fills in the account's contact where none was typed.
+      const token = this.authToken();
       try {
         await this.api("/api/v1/carts", {
           method: "POST",
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
           body: JSON.stringify({
             cartId: this.cartId,
             lineItems: this.lineItems,
+            contact: reachableContact(this.contact),
           }),
         });
       } catch {
