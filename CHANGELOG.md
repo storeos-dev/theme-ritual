@@ -3,6 +3,7 @@
 ## 1.1.1
 
 - Abandoned carts now show who the shopper is. Name, phone and email are saved with the bag for signed-in shoppers, and at checkout once a full phone number or email is typed.
+- Checkout tells shoppers, under the contact fields, that their contact details are saved with the bag.
 
 ## 1.1.0
 
