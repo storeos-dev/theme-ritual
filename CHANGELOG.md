@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Abandoned carts now show who the shopper is. Name, phone and email are saved with the bag for signed-in shoppers, and at checkout once a full phone number or email is typed.
+
 ## 1.1.0
 
 - Discounts: offer badges on product cards and product pages, a free-delivery bar and savings in the cart, and every discount listed in the checkout total.

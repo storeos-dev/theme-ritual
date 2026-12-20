@@ -24,6 +24,11 @@ export function cartIdKey(tenant) {
   return `storeos__cid_${tenant}`;
 }
 
+/** Sign-in cookie set by the StoreOS account pages. */
+export function authCookie(tenant) {
+  return `storeos__auth_${tenant}`;
+}
+
 export function readCookie(name) {
   const match = document.cookie.match(
     new RegExp(
